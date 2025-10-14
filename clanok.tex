@@ -1,7 +1,10 @@
 % Metódy inžinierskej práce
 
-\documentclass[10pt,twoside,slovak,a4paper]{article}
-
+\documentclass[10pt,twocolumn,twoside,slovak,a4paper]{article}
+\usepackage{cuted}
+\usepackage{amsmath}
+\usepackage{wrapfig}
+\usepackage{lipsum}
 \usepackage[slovak]{babel}
 %\usepackage[T1]{fontenc}
 \usepackage[IL2]{fontenc} % lepšia sadzba písmena Ľ než v T1
@@ -15,6 +18,15 @@
 
 \pagestyle{headings}
 
+\begin{document}
+
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[angle = 98, height = 0.5\textwidth , width = 0.9\textwidth]{1.png}
+    \includegraphics[angle = 108, height = 0.9\textwidth , width = 2\textwidth]{2.png}
+\end{figure*}
+
 \title{Názov\thanks{Semestrálny projekt v predmete Metódy inžinierskej práce, ak. rok 2015/16, vedenie: Meno Priezvisko}} % meno a priezvisko vyučujúceho na cvičeniach
 
 \author{Mykhailo Tereshchinko\\[2pt]
@@ -27,15 +39,22 @@
 
 
 
-\begin{document}
 
 \maketitle
 
 \begin{abstract}
+\includegraphics[width=0.6\linewidth]{logo.png}
+
+$\begin{Bmatrix}
+1 & 2 & 3 & 4 & 5\\
+1 & 24 & -8 & 213 & 55\\
+23 & 123 & 142 & -42 & 32\\
+193 & 742 & 123 & 132 & 421\\
+32 & 32 & 32 & 32 & 32
+\end{Bmatrix}$
+
 \ldots
 \end{abstract}
-
-
 
 \section{Úvod}
 
@@ -58,8 +77,8 @@ Z obr.~\ref{f:rozhod} je všetko jasné.
 Aj text môže byť prezentovaný ako obrázok. Stane sa z neho označný plávajúci objekt. Po vytvorení diagramu zrušte znak \texttt{\%} pred príkazom \verb|\includegraphics| označte tento riadok ako komentár (tiež pomocou znaku \texttt{\%}).
 \caption{Rozhodujúci argument.}
 \label{f:rozhod}
-\end{figure*}
 
+\end{figure*}
 
 
 \section{Iná časť} \label{ina}
@@ -99,26 +118,24 @@ Ten istý zoznam, len číslovaný:
 \paragraph{Veľmi dôležitá poznámka.}
 Niekedy je potrebné nadpisom označiť odsek. Text pokračuje hneď za nadpisom.
 
-
+\begin{strip}
+\begin{align*}
+    Y_n &= (A_{n-1} + B_{n-2}) \cdot (C_{n-3} + D_{n-4}) \cdot E_{n-5} \\
+    & \quad + F_{n-6} \cdot (G_{n-7} - H_{n-8}) \cdot I_{n-9} \cdot J_{n-10}
+\end{align*}
+\end{strip}
 
 \section{Dôležitá časť} \label{dolezita}
 
 
-
-
 \section{Ešte dôležitejšia časť} \label{dolezitejsia}
 
-
-
-
 \section{Záver} \label{zaver} % prípadne iný variant názvu
-
-
-
 %\acknowledgement{Ak niekomu chcete poďakovať\ldots}
 
 
 % týmto sa generuje zoznam literatúry z obsahu súboru literatura.bib podľa toho, na čo sa v článku odkazujete
 \bibliography{literatura}
 \bibliographystyle{plain} % prípadne alpha, abbrv alebo hociktorý iný
+
 \end{document}
